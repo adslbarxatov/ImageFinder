@@ -1,5 +1,9 @@
 Image finder: changes log
 
+Version 1.5.1:
+• Updated the method of retrieving of the release version;
+• Videoguides have been updated
+
 Version 1.5:
 • Added a user videoguide;
 • Added a direct image search mode based on width, height, and resolution;

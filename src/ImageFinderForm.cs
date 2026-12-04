@@ -54,10 +54,6 @@ namespace RD_AAOW
 			BFlipFlag.Checked = itt.HasFlag (ImageTransformTypes.BFlip);
 
 			IncludeSubdirsFlag.Checked = ImageComparisonResult.IncludeSubdirectories;
-			/*if (ImageComparisonResult.EachToEachMode)
-				EachToEachRadio.Checked = true;
-			else
-				OneToAllRadio.Checked = true;*/
 			switch (ImageComparisonResult.SearchMode)
 				{
 				case SearchModes.OneToAll:
@@ -147,7 +143,6 @@ namespace RD_AAOW
 
 			ImageComparisonResult.IncludeSubdirectories = IncludeSubdirsFlag.Checked;
 
-			/*ImageComparisonResult.EachToEachMode = EachToEachRadio.Checked;*/
 			if (OneToAllRadio.Checked)
 				ImageComparisonResult.SearchMode = SearchModes.OneToAll;
 			else if (SearchRadio.Checked)
@@ -686,7 +681,6 @@ namespace RD_AAOW
 				ViewBox.BackgroundImage = null;
 				}
 
-			/*if (ImageComparisonResult.EachToEachMode && (LoadedPicture.BackgroundImage != null))*/
 			if ((ImageComparisonResult.SearchMode == SearchModes.EachToEach) && (LoadedPicture.BackgroundImage != null))
 				{
 				LoadedPicture.BackgroundImage.Dispose ();
@@ -698,7 +692,6 @@ namespace RD_AAOW
 			if (idx < 0)
 				return;
 
-			/*if (!ImageComparisonResult.EachToEachMode)*/
 			switch (ImageComparisonResult.SearchMode)
 				{
 				case SearchModes.OneToAll:
@@ -709,8 +702,6 @@ namespace RD_AAOW
 
 					FirstFileButton.Text = oneToAllResults[idx].FullPath;
 					FirstFileButton.Enabled = File.Exists (oneToAllResults[idx].FullPath);
-					/*SecondFileButton.Text = "";
-					SecondFileButton.Enabled = false;*/
 					break;
 
 				case SearchModes.EachToEach:
@@ -736,8 +727,6 @@ namespace RD_AAOW
 
 					FirstFileButton.Text = directResults[idx].FullPath;
 					FirstFileButton.Enabled = File.Exists (directResults[idx].FullPath);
-					/*SecondFileButton.Text = "";
-					SecondFileButton.Enabled = false;*/
 					break;
 				}
 			}
